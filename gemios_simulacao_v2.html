@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Do Mesmo ADN, Vidas Diferentes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef5ff;
+            color: #003366;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 80%;
+            max-width: 700px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            margin-top: 40px;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.15);
+        }
+        button {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            margin: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 90%;
+        }
+        button:hover {
+            background-color: #004d99;
+        }
+        #result {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 20px;
+            line-height: 1.5em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Do Mesmo ADN, Vidas Diferentes</h2>
+    <p>Simulação de gémeos monozigóticos separados à nascença</p>
+
+    <div id="game"></div>
+</div>
+
+<script>
+let score = 0;
+let index = 0;
+
+const questions = [
+    {
+        q: "1️⃣ Em que tipo de família cresceste?",
+        options: [
+            { text: "Ambiente estável, apoio emocional constante", score: 3 },
+            { text: "Família com dificuldades, mas com carinho", score: 2 },
+            { text: "Ambiente instável e stress diário", score: 1 }
+        ]
+    },
+    {
+        q: "2️⃣ Condições financeiras ao longo da infância:",
+        options: [
+            { text: "Segurança financeira, sem grandes preocupações", score: 3 },
+            { text: "Oscilações económicas, alguma insegurança", score: 2 },
+            { text: "Pobreza e privação significativa", score: 1 }
+        ]
+    },
+    {
+        q: "3️⃣ Educação e acompanhamento escolar:",
+        options: [
+            { text: "Escola com excelentes recursos e apoio constante", score: 3 },
+            { text: "Escola regular e algum acompanhamento", score: 2 },
+            { text: "Escola desorganizada e baixo acompanhamento", score: 1 }
+        ]
+    },
+    {
+        q: "4️⃣ Grupo de amigos:",
+        options: [
+            { text: "Grupo saudável e motivador", score: 3 },
+            { text: "Mistura de boas e más influências", score: 2 },
+            { text: "Grupo com comportamentos de risco", score: 1 }
+        ]
+    },
+    {
+        q: "5️⃣ Acesso à saúde:",
+        options: [
+            { text: "Cuidados médicos regulares e prevenção", score: 3 },
+            { text: "Acesso irregular a médicos e dentista", score: 2 },
+            { text: "Pouco ou nenhum acompanhamento médico", score: 1 }
+        ]
+    },
+    {
+        q: "6️⃣ Estímulo cultural:",
+        options: [
+            { text: "Exposição a música, museus, leitura", score: 3 },
+            { text: "Estímulo cultural ocasional", score: 2 },
+            { text: "Pouco acesso a atividades culturais", score: 1 }
+        ]
+    },
+    {
+        q: "7️⃣ Acesso a tecnologia e aprendizagem digital:",
+        options: [
+            { text: "Computador e internet desde cedo", score: 3 },
+            { text: "Uso limitado de tecnologia", score: 2 },
+            { text: "Quase sem acesso à tecnologia", score: 1 }
+        ]
+    },
+    {
+        q: "8️⃣ Stress na adolescência:",
+        options: [
+            { text: "Stress bem gerido com apoio emocional", score: 3 },
+            { text: "Stress moderado, estratégias às vezes eficazes", score: 2 },
+            { text: "Stress elevado sem apoio suficiente", score: 1 }
+        ]
+    }
+];
+
+const results = [
+    { min: 21, text: 
+        "🎓 Fenótipo de Alto Potencial\n\nAmbiente muito favorável ativou predisposições genéticas positivas.\n\n✅ Forte estabilidade emocional\n✅ Elevada criatividade e motivação\n✅ Boa saúde física e mental\n\n🌱 O contexto permitiu o desenvolvimento máximo das capacidades inatas!"
+    },
+    { min: 18, text: 
+        "💪 Fenótipo Resiliente Estável\n\nSuperaste desafios, mas com bom suporte.\n\n✅ Autonomia e empatia elevadas\n✅ Boa adaptação social\n✅ Alto potencial académico\n\n🔥 A genética ajudou, mas o teu esforço foi decisivo!"
+    },
+    { min: 15, text: 
+        "🎭 Fenótipo Criativo-Adaptativo\n\nMeio-termo entre proteção e adversidade.\n\n✅ Criatividade como mecanismo compensatório\n✅ Capacidade de lidar com mudanças\n\n✨ O cérebro adapta-se ao ambiente — e tu és prova disso!"
+    },
+    { min: 12, text: 
+        "⚡ Fenótipo Lutador\n\nCondições adversas moldaram personalidade forte.\n\n✅ Persistência extraordinária\n✅ Sensibilidade emocional elevada\n\n🔥 A genética deu o talento — o ambiente deu garra!"
+    },
+    { min: 9, text: 
+        "🧩 Fenótipo de Risco Moderado\n\nPrivação ambiental afetou o desenvolvimento.\n\n⚠️ Stress e dificuldades emocionais\n🧠 Talento subaproveitado\n\nMas ainda assim: enorme potencial de superação!"
+    },
+    { min: 0, text: 
+        "🌑 Fenótipo Vulnerável\n\nAdversidade significativa durante a infância.\n\n⚠️ Elevado risco psicológico e social\n😞 Poucas oportunidades de expressão genética\n\nMas lembra: um único adulto que apoie pode mudar uma vida inteira."
+    }
+];
+
+function showQuestion() {
+    if (index >= questions.length) {
+        showResult();
+        return;
+    }
+    const q = questions[index];
+    let html = `<h3>${q.q}</h3>`;
+    q.options.forEach(option => {
+        html += `<button onclick="answer(${option.score})">${option.text}</button>`;
+    });
+    document.getElementById("game").innerHTML = html;
+}
+
+function answer(points) {
+    score += points;
+    index++;
+    showQuestion();
+}
+
+function showResult() {
+    let final = results.find(r => score >= r.min);
+    document.getElementById("game").innerHTML = `
+        <div id="result">${final.text.replace(/\n/g, "<br>")}</div>
+        <br><br>
+        <button onclick="location.reload()">Jogar de novo 🔁</button>
+    `;
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
